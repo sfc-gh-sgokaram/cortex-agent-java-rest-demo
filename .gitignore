@@ -1,0 +1,20 @@
+# Build output
+target/
+dependency-reduced-pom.xml
+*.class
+
+# Run logs contain request IDs and the account URL
+pta_application/results/
+
+# Python
+__pycache__/
+*.pyc
+
+# Secrets - never commit tokens
+*.pat
+*pat*.txt
+.env
+
+.DS_Store
+.idea/
+*.iml

@@ -1,0 +1,55 @@
+{
+  "description": "Ground truth for PTA collateral agreement agent. expected_all: every group must match (a group matches if ANY of its alternatives appears, case-insensitive, whitespace/comma-insensitive). expected_agreement_id: agreement the answer must come from (used for retrieval checks).",
+  "single_turn": [
+    {"id": "ST-01", "question": "What is the Minimum Transfer Amount under the Barclays VM CSA?",
+     "expected_agreement_id": "AGR-BARC-2021-0087", "expected_all": [["GBP 500,000", "£500,000", "500,000 GBP"]]},
+    {"id": "ST-02", "question": "Who is the Valuation Agent under the Deutsche Bank CSA?",
+     "expected_agreement_id": "AGR-DB-2019-0412", "expected_all": [["Party A", "Deutsche Bank"]]},
+    {"id": "ST-03", "question": "What is the notification time in the Deutsche Bank CSA?",
+     "expected_agreement_id": "AGR-DB-2019-0412", "expected_all": [["1:00 p.m", "1:00 pm", "1 p.m", "1pm", "13:00"], ["New York"]]},
+    {"id": "ST-04", "question": "What haircut (valuation percentage) applies to US Treasuries with 5 to 10 years remaining maturity under the Deutsche Bank CSA?",
+     "expected_agreement_id": "AGR-DB-2019-0412", "expected_all": [["96%", "96 %", "4%"]]},
+    {"id": "ST-05", "question": "What is the Initial Margin threshold with Goldman Sachs?",
+     "expected_agreement_id": "AGR-GS-2022-0233", "expected_all": [["USD 50,000,000", "50 million", "$50,000,000", "50,000,000"]]},
+    {"id": "ST-06", "question": "Which model is used to calculate initial margin in the Goldman Sachs IM CSA?",
+     "expected_agreement_id": "AGR-GS-2022-0233", "expected_all": [["SIMM"]]},
+    {"id": "ST-07", "question": "What is the status of the J.P. Morgan GMRA and when was it terminated?",
+     "expected_agreement_id": "AGR-JPM-2017-0158", "expected_all": [["terminated"], ["December 31, 2024", "31 December 2024", "2024-12-31", "12/31/2024"]]},
+    {"id": "ST-08", "question": "What interest rate applies to GBP cash collateral under the Barclays agreement?",
+     "expected_agreement_id": "AGR-BARC-2021-0087", "expected_all": [["SONIA", "Sterling Overnight"]]},
+    {"id": "ST-09", "question": "Who is the custodian for Northwind under the Deutsche Bank agreement?",
+     "expected_agreement_id": "AGR-DB-2019-0412", "expected_all": [["State Street"]]},
+    {"id": "ST-10", "question": "What is the margin ratio for Agency MBS in the JPMorgan repo agreement?",
+     "expected_agreement_id": "AGR-JPM-2017-0158", "expected_all": [["105%", "105 %"]]},
+    {"id": "ST-11", "question": "Is re-hypothecation of initial margin allowed under the Goldman Sachs agreement?",
+     "expected_agreement_id": "AGR-GS-2022-0233", "expected_all": [["prohibited", "not permitted", "not allowed", "no"]]},
+    {"id": "ST-12", "question": "Which governing law applies to the Barclays credit support annex?",
+     "expected_agreement_id": "AGR-BARC-2021-0087", "expected_all": [["English"]]}
+  ],
+  "multi_turn": [
+    {"id": "MT-01", "description": "Barclays drill-down with pronoun resolution",
+     "turns": [
+       {"question": "Tell me about our VM CSA with Barclays. What is the base currency?", "expected_agreement_id": "AGR-BARC-2021-0087", "expected_all": [["GBP", "Sterling"]]},
+       {"question": "What is the minimum transfer amount under that agreement?", "expected_agreement_id": "AGR-BARC-2021-0087", "expected_all": [["500,000"]]},
+       {"question": "And what is the notification time?", "expected_agreement_id": "AGR-BARC-2021-0087", "expected_all": [["10:00", "10 a.m", "10am"], ["London"]]},
+       {"question": "Which portfolios does it cover?", "expected_agreement_id": "AGR-BARC-2021-0087", "expected_all": [["NAM-SIO-100"], ["NAM-SIO-200"]]}
+     ]},
+    {"id": "MT-02", "description": "Compare counterparties across turns",
+     "turns": [
+       {"question": "What is the Minimum Transfer Amount in the Deutsche Bank CSA?", "expected_agreement_id": "AGR-DB-2019-0412", "expected_all": [["250,000"]]},
+       {"question": "How does that compare to Goldman Sachs?", "expected_agreement_id": "AGR-GS-2022-0233", "expected_all": [["500,000"]]},
+       {"question": "Who are the custodians in the Goldman agreement?", "expected_agreement_id": "AGR-GS-2022-0233", "expected_all": [["Bank of New York Mellon", "BNY Mellon", "BNY"], ["JPMorgan Chase", "JP Morgan Chase", "J.P. Morgan Chase"]]}
+     ]},
+    {"id": "MT-03", "description": "Terminated agreement follow-up",
+     "turns": [
+       {"question": "Do we still have an active repo agreement with J.P. Morgan?", "expected_agreement_id": "AGR-JPM-2017-0158", "expected_all": [["terminated", "no longer", "not active"]]},
+       {"question": "What replaced it?", "expected_agreement_id": "AGR-JPM-2017-0158", "expected_all": [["tri-party", "triparty"], ["BNY Mellon", "Bank of New York Mellon", "BNY"]]},
+       {"question": "Which Northwind portfolio was covered by it?", "expected_agreement_id": "AGR-JPM-2017-0158", "expected_all": [["NAM-LIQ-TF1"]]}
+     ]},
+    {"id": "MT-04", "description": "Deutsche Bank eligible collateral then interest",
+     "turns": [
+       {"question": "What collateral is eligible under the Deutsche Bank CSA?", "expected_agreement_id": "AGR-DB-2019-0412", "expected_all": [["Treasur"], ["Bund"]]},
+       {"question": "What interest is paid on EUR cash posted under it?", "expected_agreement_id": "AGR-DB-2019-0412", "expected_all": [["EUR STR", "€STR", "ESTR", "euro short-term rate"], ["0.10%", "10 basis points", "10 bps", "0.1%"]]}
+     ]}
+  ]
+}

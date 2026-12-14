@@ -1,0 +1,25 @@
+-- =====================================================================
+-- PTA Demo - 03 Cortex Search service over DOCUMENT_CHUNKS.CHUNK_TEXT
+-- =====================================================================
+USE ROLE ACCOUNTADMIN;
+USE WAREHOUSE PTA;
+USE SCHEMA PTA.DOCS;
+
+CREATE OR REPLACE CORTEX SEARCH SERVICE PTA.DOCS.AGREEMENT_SEARCH
+  ON CHUNK_TEXT
+  ATTRIBUTES AGREEMENT_ID, AGREEMENT_TYPE, AGREEMENT_STATUS, BROKER_TICKER, BROKER_CODE, PORTFOLIOS, DOCUMENT_NAME
+  WAREHOUSE = PTA
+  TARGET_LAG = '1 hour'
+  COMMENT = 'Hybrid search over collateral agreement chunks (ISDA/CSA/GMRA) for Post Trade Accounting'
+AS
+  SELECT CHUNK_TEXT, DOCUMENT_ID, CHUNK_ID, CHUNK_ORDER, PAGE_NUMBER, DOCUMENT_NAME,
+         AGREEMENT_ID, AGREEMENT_TYPE, AGREEMENT_STATUS, AGREEMENT_NAME,
+         PORTFOLIOS, BROKER_TICKER, BROKER_CODE, INGESTION_ID, CREATED_TIME, USERID
+  FROM PTA.DOCS.DOCUMENT_CHUNKS;
+
+-- Smoke test
+SELECT PARSE_JSON(SNOWFLAKE.CORTEX.SEARCH_PREVIEW('PTA.DOCS.AGREEMENT_SEARCH', '{
+  "query": "Minimum Transfer Amount Barclays",
+  "columns": ["AGREEMENT_ID","PAGE_NUMBER","CHUNK_TEXT"],
+  "filter": {"@eq": {"BROKER_TICKER": "BCS"}},
+  "limit": 3}')):results AS results;
